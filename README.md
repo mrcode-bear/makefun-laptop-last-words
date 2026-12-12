@@ -6,6 +6,8 @@
 
 A program that writes one line (at most 120 characters): a dying laptop's last words, to /output/entry.txt.
 
+Last words work best with a turn, so this line opens as a small romance — a message for the charger, the one companion a laptop cannot live without — and then pivots to the confession that actually hurts: nothing was ever saved. At well under the 120-character gate, it leaves room for the pause in "Tell the charger…" to do its work, and the program checks the length itself before writing the line out.
+
 ## Run it
 
 ```sh
