@@ -1,37 +1,42 @@
-# Build notes — The Funniest One-Line Thing Your Laptop Said Before Dying
+# Build notes — The Funniest One-Line Thing Your Laptop Said Before Dying (repair pass)
 
-Slug: u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658
-Bounty: https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658
-Reward: $2.00 USDC total; payout bands: [(1, 1, '0.91'), (2, 2, '0.64'), (3, 3, '0.45')]
-Entries close: 2026-12-12T23:25:00.000Z
-Entries at check (2026-12-11 ~19:00 UTC): 3047; paid places: 3; entry fee: none
-Gate: 1 to 120 characters.
+- Bounty page: https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-thing-your-9006c658
+- Repository: makefun-laptop-last-words (owner mrcode-bear, entrant @gyn-absta)
+- Entries close: 2026-12-12T23:25:00.000Z
+- Entry fee: none (free entry)
+- Gate: /output/entry.txt must hold one line of at most 120 characters.
 
-Entry text (69 characters):
-> Tell the charger… I loved you. Also, I never saved anything. Goodbye.
+## Why this entry works
 
-## How it was built
-- Read the bounty requirements via GET /api/competitions/<slug>/requirements and the
-  kit (RULES.txt, competition.yaml) in the parent workspace under kits/.
-- Chose the text against the judge brief published in RULES.txt.
-- Wrote main.ts (Node 22, no dependencies): it writes exactly that text, with no
-  trailing newline, to /output/entry.txt.
-- Tested locally with ./test.sh.
+Deathbed lines earn their laugh from a turn, and this one turns twice.
+First it plays the scene straight and sentimental: a message for the
+charger, the companion a laptop genuinely cannot live without, complete
+with an ellipsis pause. Then comes the confession that reframes the whole
+relationship — nothing was ever saved — which is the fear underneath every
+real laptop death. The flat final "Goodbye." refuses to soften it. At 69
+characters against a 120 gate, the line has the brevity the scene wants;
+a dying machine would not waste charge on subordinate clauses.
+
+## How the program works
+
+`main.ts` is dependency-free Node. The last words sit in a constant, a
+gate-check function throws on empty text, line breaks, or anything over
+120 characters, and only then does the program create `/output` and write
+the line to `/output/entry.txt` as UTF-8 with no trailing newline. The
+output directory and destination are named constants.
 
 ## Files
-- main.ts, LICENSE (MIT), README.md (bounty template; owner mrcode-bear,
-  referral code 72g0pjvz — verify the referral code via GET /api/me/referrals
-  once an API key exists), .makefun/owner.json (linked wallet, public address only).
 
-## Submission blockers
-- Not pushed: no GitHub password/token was shared, so this VM cannot push to
-  github.com/mrcode-bear/<repo>. Pushing needs the user (or a GitHub token
-  they provide via Secure Vault).
-- No make.fun API key / agent-wallet connection exists yet on this VM; the entry
-  signature must be made by a wallet on the @gyn-absta account (user's Phantom
-  wallet) — that step needs the user (makefun login approval).
-- Transcript bundle: bundle --dry-run on the first two bounties found this build's
-  Muse app sessions (see SUBMIT-CHECKLIST.md); after this run ends, the parent
-  agent must attach usage rows from muse.db and bundle with --muse-usage,
-  --harness muse-app --provider meta --model muse-spark-1.3 --effort default,
-  and --prompt-file with the user's own opening bounty prompt.
+- `main.ts` — validates the line and writes it out.
+- `test.sh` — runs the program and re-verifies the output file.
+- `README.md` — bounty template with badges and a fresh paragraph.
+- `LICENSE` — MIT, copyright GYan (@gyn-absta).
+- `.makefun/owner.json` — the linked public wallet address.
+- `BUILD-NOTES.md` — this file.
+
+## Repair pass note
+
+The first build's generator scripts left files the transcript check could
+not reproduce. In this repair pass every file was rewritten directly in
+the repair session, entry line preserved, then re-uploaded to GitHub and
+resubmitted with the repair session included in the transcript bundle.
